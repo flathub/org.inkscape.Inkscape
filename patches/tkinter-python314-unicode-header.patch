@@ -1,0 +1,9 @@
+diff --git a/_tkinter.c b/_tkinter.c
+--- a/_tkinter.c
++++ b/_tkinter.c
+@@ -33,6 +33,7 @@
+ #include "pycore_long.h"          // _PyLong_IsNegative()
+ #include "pycore_sysmodule.h"     // _PySys_GetOptionalAttrString()
++#include "pycore_unicodeobject.h" // _PyUnicode_AsUTF8String()
+
+ #ifdef MS_WINDOWS

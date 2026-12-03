@@ -1,7 +1,7 @@
 {
     "app-id": "org.inkscape.Inkscape",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "48",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "inkscape",
     "tags" : [
@@ -62,8 +62,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/mm-common/1.0/mm-common-1.0.3.tar.xz",
-                    "sha256": "e81596625899aacf1d0bf27ccc2fcc7f373405ec48735ca1c7273c0fbcdc1ef5"
+                    "url": "https://download.gnome.org/sources/mm-common/1.0/mm-common-1.0.8.tar.xz",
+                    "sha256": "b189ee636e839d12c00dabefae099fd488ab2358dec24d264761c011950b02a9"
                 }
             ],
             "cleanup": [
@@ -71,15 +71,18 @@
             ]
         },
         {
-            "name": "sigc++-2",
+            "name": "sigc++-3",
+            "buildsystem": "meson",
             "config-opts": [
-                "--disable-documentation"
+                "-Dbuild-documentation=false",
+                "-Dbuild-examples=false",
+                "-Dbuild-tests=false"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/libsigc++/2.10/libsigc++-2.10.7.tar.xz",
-                    "sha256": "d082a2ce72c750f66b1a415abe3e852df2eae1e8af53010f4ac2ea261a478832"
+                    "url": "https://download.gnome.org/sources/libsigc++/3.6/libsigc++-3.6.0.tar.xz",
+                    "sha256": "c3d23b37dfd6e39f2e09f091b77b1541fbfa17c4f0b6bf5c89baef7229080e17"
                 }
             ]
         },
@@ -121,24 +124,27 @@
         },
         {
             "name": "cairomm",
+            "buildsystem": "meson",
             "config-opts": [
-                "--disable-documentation"
+                "-Dbuild-documentation=false",
+                "-Dbuild-examples=false",
+                "-Dbuild-tests=false"
             ],
             "cleanup": [
-                "/lib/cairomm-1.0"
+                "/lib/cairomm-1.16"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://www.cairographics.org/releases/cairomm-1.14.3.tar.xz",
-                    "sha256": "0d37e067c5c4ca7808b7ceddabfe1932c5bd2a750ad64fb321e1213536297e78"
+                    "url": "https://www.cairographics.org/releases/cairomm-1.18.0.tar.xz",
+                    "sha256": "b81255394e3ea8e8aa887276d22afa8985fc8daef60692eb2407d23049f03cfb"
                 }
             ]
         },
         {
             "name": "glibmm",
             "cleanup": [
-                "/lib/glibmm-2.4"
+                "/lib/glibmm-2.68"
             ],
             "buildsystem": "meson",
             "config-opts": [
@@ -148,8 +154,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/glibmm/2.66/glibmm-2.66.1.tar.xz",
-                    "sha256": "69bd6b5327716ca2f511ab580a969fd7bf0cd2c24ce15e1d0e530592d3ff209c"
+                    "url": "https://download.gnome.org/sources/glibmm/2.90/glibmm-2.90.0.tar.xz",
+                    "sha256": "e2efa45643f16b9fea2d6299f2f403d672eaeacddf0ff7f8094e1af9b0f5980b"
                 }
             ]
         },
@@ -162,42 +168,27 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/pangomm/2.46/pangomm-2.46.2.tar.xz",
-                    "sha256": "57442ab4dc043877bfe3839915731ab2d693fc6634a71614422fb530c9eaa6f4"
+                    "url": "https://download.gnome.org/sources/pangomm/2.56/pangomm-2.56.2.tar.xz",
+                    "sha256": "f1e984c85a85b6a0e61616366521f51dd8282a072bb45d15b5084762b62f4c0e"
                 }
             ]
         },
         {
-            "name": "atkmm",
+            "name": "gtkmm",
             "buildsystem": "meson",
             "config-opts": [
-                "-Dbuild-documentation=false"
+                "-Dbuild-documentation=false",
+                "-Dbuild-demos=false",
+                "-Dbuild-tests=false"
             ],
             "cleanup": [
-                "/lib/atkmm-1.6"
+                "/lib/gtkmm-4.0"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/atkmm/2.28/atkmm-2.28.2.tar.xz",
-                    "sha256": "a0bb49765ceccc293ab2c6735ba100431807d384ffa14c2ebd30e07993fd2fa4"
-                }
-            ]
-        },
-        {
-            "name" : "gtkmm",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Dbuild-documentation=false"
-            ],
-            "cleanup": [
-                "/lib/gtkmm-3.0"
-            ],
-            "sources" : [
-                {
-                    "type" : "archive",
-                    "url" : "https://download.gnome.org/sources/gtkmm/3.24/gtkmm-3.24.5.tar.xz",
-                    "sha256" : "856333de86689f6a81c123f2db15d85db9addc438bc3574c36f15736aeae22e6"
+                    "url": "https://download.gnome.org/sources/gtkmm/4.24/gtkmm-4.24.0.tar.xz",
+                    "sha256": "7fd9cea356e7d3b74bf7d2a51d7e0e6763f3f9f1cddc5e77c8b0b5b7fa9d5e5a"
                 }
             ]
         },
@@ -253,6 +244,9 @@
               "--disable-openjpeg",
               "--disable-gtk"
             ],
+            "build-options": {
+                "cflags": "-std=gnu17"
+            },
             "make-args": [ "so" ],
             "make-install-args": [ "soinstall" ],
             "post-install": [
@@ -287,7 +281,8 @@
             "name": "double-conversion",
             "buildsystem": "cmake-ninja",
             "config-opts": [
-                "-DBUILD_SHARED_LIBS=ON"
+                "-DBUILD_SHARED_LIBS=ON",
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
             ],
             "sources": [
                 {
@@ -361,6 +356,9 @@
             "config-opts": [
                 "--disable-tests"
             ],
+            "build-options": {
+                "cxxflags": "-std=gnu++17"
+            },
             "sources": [
                 {
                     "type": "archive",
@@ -395,30 +393,23 @@
             ]
         },
         {
-            "name": "gspell",
-            "config-opts" : [
-                "--disable-vala",
-                "--disable-gtk-doc",
-                "--disable-gtk-doc-html"
+            "name": "libspelling",
+            "buildsystem": "meson",
+            "config-opts": [
+                "-Ddocs=false",
+                "-Dvapi=false",
+                "-Dintrospection=disabled",
+                "-Dsysprof=false"
             ],
-            "cleanup" : [
-                "/bin",
-                "/include",
-                "/lib/pkgconfig",
-                "*.la",
-                "/share/gir-1.0",
-                "/share/gtk-doc",
-                "/share/vala"
-            ],
-            "sources" : [
+            "sources": [
                 {
-                    "type" : "archive",
-                    "url" : "https://download.gnome.org/sources/gspell/1.9/gspell-1.9.1.tar.xz",
-                    "sha256" : "dcbb769dfdde8e3c0a8ed3102ce7e661abbf7ddf85df08b29915e92cd723abdd"
+                    "type": "archive",
+                    "url": "https://download.gnome.org/sources/libspelling/0.4/libspelling-0.4.11.tar.xz",
+                    "sha256": "52e53ec3fba0f604cfd0931e26af7f7241a0d4f0208dd5574f43b3589f6d28b2"
                 }
             ]
         },
-	{
+	    {
             "name": "imagemagick",
             "config-opts": [
                 "--disable-static"
@@ -426,7 +417,7 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://imagemagick.org/archive/releases/ImageMagick-6.9.12-96.tar.xz",
+                    "url": "https://download.imagemagick.org/archive/releases/ImageMagick-6.9.12-96.tar.xz",
                     "sha256": "570419d87cc8f22d36a038b4a91de349b181d3c23cfbedc241f89789564402b0"
                 }
             ]
@@ -437,7 +428,11 @@
             "buildsystem": "cmake-ninja",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DWITH_INTERNAL_2GEOM=ON"
+                "-DWITH_INTERNAL_2GEOM=ON",
+                "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
+                "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-G Ninja"
             ],
             "builddir": true,
             "build-options": {
@@ -449,8 +444,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://inkscape.org/gallery/item/58845/inkscape-1.4.3rc_2025-12-13_9500139e98.tar.xz",
-                    "sha256": "e672f89e79fa1eac46bef4f9cee55b240fbbd6f65a276d6283c71645ece3853c"
+                    "url": "https://inkscape.org/gallery/item/60174/inkscape-1.5alpha.tar.xz",
+                    "sha256": "cce8507df9603ad4fb741a59349b75f5de967a6218b5b29b94fc9594c26e5111"
                 }
             ]
         }
